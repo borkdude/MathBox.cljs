@@ -323,7 +323,7 @@
          [mathbox.core/MathBox
           {:container {:style {:height "500px" :width "100%"}}
            :threestrap
-           {:plugins ["core", "controls", "cursor", "mathbox" "stats"]}
+           {:plugins ["core", "controls", "cursor", "mathbox"]}
            :renderer {:background-color 0xffffff}
            :scale 500
            :focus 3}
@@ -358,10 +358,32 @@
 
 ;; ## Animation
 
+(clerk/eval-cljs
+ {:nextjournal.clerk/render-evaluator :sci}
+ '(defn FpsMeter []
+    (reagent.core/with-let
+      [!fps (reagent.core/atom 0)
+       !running (atom true)
+       _ (let [frames (volatile! 0)
+               t0 (volatile! (js/performance.now))
+               tick (fn tick []
+                      (when @!running
+                        (vswap! frames inc)
+                        (let [now (js/performance.now)
+                              dt (- now @t0)]
+                          (when (>= dt 500)
+                            (reset! !fps (/ (* @frames 1000) dt))
+                            (vreset! frames 0)
+                            (vreset! t0 now)))
+                        (js/requestAnimationFrame tick)))]
+           (js/requestAnimationFrame tick))]
+      [:div.font-mono.text-sm.text-slate-500 (.toFixed @!fps 1) " fps"]
+      (finally (reset! !running false)))))
+
 ^{::clerk/width :wide}
 (clerk/eval-cljs
  {:nextjournal.clerk/render-evaluator :sci}
- '(nextjournal.clerk.viewer/html [Helitorus !state cake2]))
+ '(nextjournal.clerk.viewer/html [:<> [FpsMeter] [Helitorus !state cake2]]))
 
 #_(clerk/halt!)
 #_(clerk/serve! {:port 7777})
