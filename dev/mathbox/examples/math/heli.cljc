@@ -49,11 +49,10 @@
 
 
 ;; ## Code Emitter
-;; NOTE: swap the below evaluator to :sci, 60fps -> 9fps
 
 ^{::clerk/visibility :fold}
 (clerk/eval-cljs-str
- {:nextjournal.clerk/render-evaluator :cherry}
+ {:nextjournal.clerk/render-evaluator :sci}
  (pr-str '(do (defn cake2
                 [emit x63167 x63168 x63169 x63170 x63171 x63172]
                 (let
@@ -318,7 +317,7 @@
 ;; ## Helitorus Component
 
 (clerk/eval-cljs-str
- {:nextjournal.clerk/render-evaluator :cherry}
+ {:nextjournal.clerk/render-evaluator :sci}
  (pr-str
   '(do (defn Helitorus [!state f]
          [mathbox.core/MathBox
@@ -361,7 +360,7 @@
 
 ^{::clerk/width :wide}
 (clerk/eval-cljs
- {:nextjournal.clerk/render-evaluator :cherry}
+ {:nextjournal.clerk/render-evaluator :sci}
  '(nextjournal.clerk.viewer/html [Helitorus !state cake2]))
 
 #_(clerk/halt!)
