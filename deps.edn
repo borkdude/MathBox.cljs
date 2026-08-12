@@ -13,11 +13,11 @@
 
     io.github.nextjournal/clerk
     #_{:local/root "/Users/borkdude/dev/clerk"}
-    {:git/sha "ab0775ff74786832dcec0742cb0e08a9d985fb2b"}
+    {:git/sha "99ebbd020c198f4cccb01e2afc7f5d54f3e4a87c"}
     io.github.nextjournal/clerk.render
     #_{:local/root "/Users/borkdude/dev/clerk/render"
      :deps/root "render"}
-    {:git/sha "ab0775ff74786832dcec0742cb0e08a9d985fb2b"
+    {:git/sha "99ebbd020c198f4cccb01e2afc7f5d54f3e4a87c"
      :git/url "https://github.com/nextjournal/clerk"
      :deps/root "render"}}
    :jvm-opts ["-Dclerk.resource_manifest={\"/js/viewer.js\" \"/js/viewer.js\"}"]
